@@ -1,6 +1,6 @@
 import pytest
 
-from todo.core import TodoList
+from todo_app.core import TodoList
 
 
 def test_add_task_returns_id():
@@ -18,19 +18,19 @@ def test_empty_title_is_rejected():
 def test_mark_done():
     todo = TodoList()
     todo.add_task("Buy milk")
-    todo.complete_task(1)
+    todo.mark_done(1)
     assert todo.list_tasks(only_open=True) == []
 
 
 def test_mark_done_unknown_id():
     todo = TodoList()
     with pytest.raises(KeyError):
-        todo.complete_task(99)
+        todo.mark_done(99)
 
 
 def test_completion_rate():
     todo = TodoList()
     todo.add_task("Buy milk")
     todo.add_task("Call mom")
-    todo.complete_task(1)
+    todo.mark_done(1)
     assert todo.completion_rate() == 0.5
